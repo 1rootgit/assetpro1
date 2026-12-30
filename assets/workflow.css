@@ -1,0 +1,15 @@
+.notification-toolbar {display:flex;justify-content:flex-end;position:relative;z-index:12;margin-bottom:10px}
+.notification-bell {position:relative}
+.notification-bell summary {list-style:none;cursor:pointer;display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)}
+.notification-bell summary::-webkit-details-marker {display:none}
+.bell-count {position:absolute;top:-5px;right:-5px;background:#d93252;color:#fff;border-radius:20px;padding:2px 6px;font-size:10px;font-weight:700}
+.bell-menu {position:absolute;right:0;top:48px;width:min(330px,80vw);padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);display:grid;gap:8px}
+.bell-menu form {margin:0}
+.bell-note {display:grid;width:100%;text-align:left;gap:3px;padding:9px 10px;border:0;border-radius:8px;background:transparent;color:var(--ink);cursor:pointer;font:inherit}
+.bell-note:hover,.bell-note.unread {background:var(--brand-soft)}
+.bell-note small,.workflow-details small,.workflow-stats small {color:var(--muted)}
+.workflow-details,.workflow-stats {display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:12px 0 20px}
+.workflow-details > div,.workflow-stats > a {display:grid;gap:5px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.workflow-stats > a {color:var(--ink);text-decoration:none}
+.workflow-stats strong {font-size:1.5rem;color:var(--link)}
+.workflow-text {white-space:pre-wrap;overflow-wrap:anywhere}

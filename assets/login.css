@@ -1,0 +1,152 @@
+
+/* Full viewport sign-in */
+html:has(body.login-body), body.login-body {
+  width:100%; min-width:0; height:100%; margin:0; padding:0;
+}
+body.login-body {display:block; background:#101c2d; color:#f5f7fc}
+.signin {
+  position:fixed; inset:0; width:100%; height:100vh; height:100dvh;
+  display:flex; flex-direction:column; overflow:auto; isolation:isolate;
+  color:#f5f7fc;
+  background:
+    linear-gradient(90deg,rgba(9,20,36,.83),rgba(13,25,44,.48) 47%,rgba(12,24,43,.24)),
+    linear-gradient(180deg,rgba(12,23,42,.34),transparent 52%,rgba(9,18,32,.45)),
+    url('technology-complex.png') center center / cover no-repeat;
+}
+.signin-decoration {position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.signin-decoration::before,.signin-decoration::after {
+  content:"";position:absolute;width:clamp(110px,16vw,250px);height:clamp(90px,13vw,210px);
+  background:linear-gradient(135deg,#ff6800,#ff9410);border-radius:35% 0 85% 0;
+  box-shadow:0 0 0 25px rgba(105,133,170,.13)
+}
+.signin-decoration::before {left:-7%;top:-12%;transform:rotate(-17deg)}
+.signin-decoration::after {right:-7%;bottom:-14%;transform:rotate(160deg)}
+.signin-top {
+  position:absolute;z-index:2;top:clamp(25px,7vh,76px);left:clamp(24px,10vw,150px);right:clamp(24px,4vw,72px);
+  display:flex;align-items:center;justify-content:space-between;padding:0;gap:12px
+}
+.signin-brand {display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
+.signin-logo {width:clamp(48px,5.2vw,78px);height:auto;flex:none;filter:drop-shadow(0 3px 6px #08152b55)}
+.signin-brand strong {display:block;font-size:clamp(29px,3.5vw,54px);line-height:1;letter-spacing:-.055em;font-weight:750}
+.signin-brand strong span,.signin-intro h1 span {color:#ff850b}
+.signin-brand small {display:block;margin-top:5px;color:#cbd6e7;font-size:clamp(11px,1.15vw,17px);font-weight:450}
+.signin-theme {display:flex;align-items:center;gap:3px;padding:4px;border:1px solid #71839f;border-radius:99px;background:#132238ce;color:#d6e1f2;cursor:pointer}
+.signin-theme span {width:30px;height:30px;display:grid;place-items:center;border-radius:50%}
+.signin-theme .ico-sun,.signin-theme .ico-moon {display:block}
+[data-theme="dark"] .signin-theme .theme-moon,[data-theme="light"] .signin-theme .theme-sun {background:#ff850b;color:white}
+.signin-main {
+  flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(300px, .82fr);align-items:center;
+  gap:clamp(30px,6vw,100px);padding:clamp(110px,16vh,170px) clamp(24px,4vw,72px) clamp(55px,8vh,90px) clamp(24px,9vw,150px)
+}
+.signin-intro {padding:0;max-width:600px}
+.signin-intro h1 {font-size:clamp(34px,4vw,62px);font-weight:730;line-height:1.12;letter-spacing:-.045em;color:#fff}
+.signin-rule {width:64px;height:4px;margin:20px 0 12px;background:#ff850b;border-radius:5px}
+.signin-intro > p {font-size:clamp(17px,1.7vw,26px);color:#d8e2f0}
+.signin-features {display:flex;gap:clamp(10px,1.7vw,28px);margin-top:25px;align-items:flex-start}
+.signin-features > div {text-align:center;min-width:72px;color:#f1f5fb;font-size:clamp(12px,1vw,15px);line-height:1.3}
+.signin-features > div > span {
+  display:grid;place-items:center;width:52px;height:48px;margin:0 auto 7px;border:1px solid #a4b6d144;
+  border-radius:12px;background:rgba(17,32,53,.72);color:#ff8b0c;transition:transform .25s,background .25s
+}
+.signin-features > div:hover > span {transform:translateY(-3px);background:#21334c}
+.signin-features b {font-weight:550}
+.signin-panel {
+  justify-self:end;width:min(100%,460px);padding:clamp(22px,3vw,46px);
+  border:1px solid rgba(194,211,240,.37);border-radius:clamp(20px,2vw,30px);
+  background:linear-gradient(145deg,rgba(72,91,124,.68),rgba(22,35,55,.82));
+  box-shadow:0 18px 55px rgba(3,13,30,.3),inset 0 1px 0 #ffffff1c;
+  backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);color:#f5f7fc
+}
+.signin-panel h2 {font-size:clamp(27px,2.6vw,40px);font-weight:720;letter-spacing:-.04em;line-height:1.15}
+.signin-sub {font-size:clamp(14px,1.25vw,19px);color:#cbd6e7;margin:8px 0 26px}
+.signin-field {
+  position:relative;display:flex;flex-direction:row;align-items:center;margin-bottom:14px;height:clamp(46px,4vw,56px);
+  border:1px solid #b4c4e264;border-radius:12px;background:rgba(18,32,52,.43);overflow:hidden
+}
+.signin-field:focus-within {border-color:#ff941f;box-shadow:0 0 0 3px #ff850b32}
+.field-icon {align-self:stretch;display:grid;place-items:center;flex:none;width:48px;background:rgba(17,30,48,.35);color:#c9d5e7}
+.signin-field input,.signin-field input:focus {height:100%;min-width:0;border:0;box-shadow:none;background:transparent;color:#fff;padding:0 11px;font-size:16px;outline:none}
+.signin-field input::placeholder {color:#b1bfd3;opacity:1}
+.signin-field:has(.signin-eye) input {padding-right:42px}
+.signin-eye {position:absolute;right:8px;display:grid;place-items:center;padding:5px;border:0;background:none;color:#c7d3e6;cursor:pointer}
+.signin-options {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:17px 0 21px}
+.remember {display:flex;flex-direction:row;align-items:center;gap:8px;font-weight:450;font-size:13px;color:#e0e8f4;cursor:pointer}
+.remember input {width:17px;height:17px;accent-color:#ff850b;margin:0}
+.help-link {border:0;background:none;color:#ff9a2b;font:inherit;font-size:13px;cursor:pointer;padding:0}
+.help-link:hover {text-decoration:underline}
+.help-text {font-size:13px;color:#d5dfed;margin:-5px 0 14px}
+.signin-submit {
+  width:100%;border:0;border-radius:12px;background:linear-gradient(110deg,#ff9b23,#ff5900);color:white;
+  font:inherit;font-weight:700;font-size:16px;padding:12px;cursor:pointer;box-shadow:0 6px 16px #e75b003b;
+  transition:transform .2s,box-shadow .2s
+}
+.signin-submit span {display:inline-block;margin-left:5px;transition:transform .2s}
+.signin-submit:hover {transform:translateY(-2px);box-shadow:0 9px 20px #e75b0055}
+.signin-submit:hover span {transform:translateX(4px)}
+.signin-note {display:flex;align-items:center;justify-content:center;gap:8px;color:#cbd6e7;font-size:12px;margin-top:17px}
+.signin-footer {position:absolute;bottom:clamp(12px,2.5vh,28px);left:clamp(24px,4vw,72px);color:#c1cee0;font-size:12px}
+.signin-footer span {padding:0 4px}
+.sr-only {position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+[data-theme="light"] .signin-panel {background:linear-gradient(145deg,rgba(247,250,255,.92),rgba(222,232,247,.86));color:#17263b;border-color:#fff9}
+[data-theme="light"] .signin-sub,[data-theme="light"] .signin-note,[data-theme="light"] .remember {color:#344962}
+[data-theme="light"] .signin-field {background:#fff9;border-color:#9aadc5}
+[data-theme="light"] .signin-field input,[data-theme="light"] .field-icon,[data-theme="light"] .signin-eye,[data-theme="light"] .help-text {color:#253b56}
+[data-theme="light"] .signin-field input::placeholder {color:#536981}
+[data-theme="light"] .help-link {color:#a84300}
+@media (prefers-reduced-motion:no-preference) {
+  .signin-intro,.signin-panel {animation:signin-in .5s ease-out both}
+  .signin-panel {animation-delay:.08s}
+  @keyframes signin-in {from {opacity:0;transform:translateY(10px)}to {opacity:1;transform:none}}
+}
+@media(max-width:850px) {
+  .signin-top {left:24px;right:24px;top:24px}
+  .signin-main {grid-template-columns:minmax(0,1fr) minmax(280px,1fr);gap:18px;padding:100px 24px 45px}
+  .signin-panel {padding:22px}
+  .signin-features {gap:4px}
+  .signin-features > div {min-width:60px}
+}
+@media(max-width:680px), (max-height:560px) {
+  .signin {position:relative;inset:auto;min-height:100vh;min-height:100dvh;height:auto;background-position:60% center}
+  .signin-top {position:relative;inset:auto;padding:20px 20px 0}
+  .signin-brand {gap:8px}
+  .signin-brand small {max-width:210px;font-size:11px}
+  .signin-main {display:flex;flex-direction:column;align-items:stretch;gap:18px;padding:24px 20px 20px}
+  .signin-intro h1 {font-size:30px}
+  .signin-intro h1 br {display:none}
+  .signin-rule {margin:10px 0 6px;width:45px;height:3px}
+  .signin-intro > p {font-size:16px}
+  .signin-features {display:none}
+  .signin-panel {align-self:center;width:100%;max-width:460px;padding:22px}
+  .signin-footer {position:static;padding:0 20px 16px}
+}
+
+/* Brand artwork and ambient motion */
+.signin {background:#102039}
+.signin::before {
+  content:"";position:absolute;inset:-3%;z-index:-3;pointer-events:none;
+  background:url('technology-complex.png') center center / cover no-repeat;
+}
+.signin::after {
+  content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;
+  background:linear-gradient(90deg,rgba(9,20,36,.83),rgba(13,25,44,.48) 47%,rgba(12,24,43,.24)),
+    linear-gradient(180deg,rgba(12,23,42,.34),transparent 52%,rgba(9,18,32,.45));
+}
+.signin-brand-lockup {display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.signin-logo {display:block;width:clamp(180px,19vw,290px);height:auto;filter:drop-shadow(0 3px 6px #08152b55)}
+.signin-brand-lockup small {color:#cbd6e7;font-size:clamp(11px,1.05vw,16px);font-weight:450}
+@media (prefers-reduced-motion:no-preference) {
+  .signin::before {animation:scene-drift 32s ease-in-out infinite alternate}
+  .signin-decoration::before {animation:corner-drift 12s ease-in-out infinite alternate}
+  .signin-decoration::after {animation:corner-drift-end 15s ease-in-out infinite alternate}
+  .signin-features > div > span {animation:feature-float 4s ease-in-out infinite}
+  .signin-features > div:nth-child(2) > span {animation-delay:-1.3s}
+  .signin-features > div:nth-child(3) > span {animation-delay:-2.6s}
+  @keyframes scene-drift {from{transform:scale(1)}to{transform:scale(1.045) translate(-.6%,.4%)}}
+  @keyframes corner-drift {from{transform:rotate(-17deg)}to{transform:rotate(-12deg) translate(5px,3px)}}
+  @keyframes corner-drift-end {from{transform:rotate(160deg)}to{transform:rotate(155deg) translate(5px,3px)}}
+  @keyframes feature-float {0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+}
+@media(max-width:680px), (max-height:560px) {
+  .signin::before {background-position:60% center}
+  .signin-logo {width:190px}
+}
